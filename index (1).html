@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Podokkhep Shoes</title>
+<meta name="claude:search" content="A shoe shop website. Visitors search and filter shoes, pick sizes, fill a cart and send the order by WhatsApp. Modern green and kraft-paper shoebox style.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Theme */
+:root{color-scheme:light;--bg:#f3f5f1;--ink:#14241c;--card:#fff;--box:#d6a56b;--boxink:#2a1c0d;--green:#14533a;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1813;--ink:#e8efe9;--card:#18251e;--green:#6fcf9c;--on:#08170f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1813;--ink:#e8efe9;--card:#18251e;--green:#6fcf9c;--on:#08170f}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:800}
+h2{font-size:2rem}
+.wrap{max-width:1040px;margin:auto;padding:0 18px}
+/* Navigation */
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:4px solid var(--box);z-index:5}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+header strong{font:800 1.3rem "Bricolage Grotesque",sans-serif;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;margin-right:16px;font-weight:600}
+#menu{display:none}
+@media(max-width:640px){#menu{display:block}nav{display:none;width:100%;order:3}nav.open{display:grid;padding-bottom:12px}nav a{padding:8px 0}}
+/* Controls */
+button,.btn,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--green);border-radius:8px;padding:8px 14px}
+button,.btn{cursor:pointer;font-weight:600;text-decoration:none;transition:transform .15s}
+button:active{transform:scale(.95)}
+.primary{background:var(--green);color:var(--on)}
+:focus-visible{outline:3px solid var(--box);outline-offset:2px}
+/* Sections */
+.hero{padding:72px 0;animation:rise .8s ease both}
+.hero p{max-width:34ch;font-size:1.2rem}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+section{padding:40px 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tools input{flex:1 1 200px}
+.tools button[aria-pressed=true]{background:var(--green);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+article{background:var(--card);border-radius:12px;overflow:hidden;animation:rise .4s ease both;transition:transform .2s}
+article:hover{transform:translateY(-4px)}
+.label{background:var(--box);color:var(--boxink);padding:20px;min-height:140px}
+.label b{font:800 1.8rem "Bricolage Grotesque",sans-serif}
+.row{display:flex;gap:8px;padding:14px}
+.row>*{flex:1}
+details{background:var(--card);border-radius:8px;padding:12px 16px;margin-bottom:8px}
+summary{font-weight:600;cursor:pointer}
+/* Cart */
+dialog{background:var(--bg);color:var(--ink);border:0;margin:0 0 0 auto;height:100%;max-height:100%;width:min(400px,100%);padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px))}
+dialog[open]{animation:slide .25s ease}
+dialog::backdrop{background:#0008}
+@keyframes slide{from{transform:translateX(100%)}}
+.item{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.item span{flex:1}
+form{display:grid;gap:10px}
+textarea{min-height:80px}
+footer{border-top:4px solid var(--box);padding:28px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<strong>Podokkhep Shoes</strong>
+<nav id="nav"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#help">Help</a><a href="#contact">Contact</a></nav>
+<button id="cartBtn" class="primary">Cart (<span id="count">0</span>)</button>
+<button id="menu" aria-expanded="false">Menu</button>
+</div></header>
+<main class="wrap">
+<div class="hero" id="home">
+<h1>Shoes that keep up with your day</h1>
+<p>Comfortable pairs for office, festivals, school and play.</p>
+<a class="btn primary" href="#shop">Shop shoes</a>
+</div>
+<section id="shop">
+<h2>Our collection</h2>
+<div class="tools"><input id="search" type="search" placeholder="Search shoes" aria-label="Search shoes"><span id="cats"></span></div>
+<div class="grid" id="grid"></div>
+</section>
+<section id="help">
+<h2>Good to know</h2>
+<details><summary>How do I order?</summary>Add shoes to your cart, fill in your details and send the order on WhatsApp.</details>
+<details><summary>How do I pick a size?</summary>Choose your usual EU size. If unsure, message us your foot length in cm.</details>
+<details><summary>What about delivery?</summary>We confirm the delivery charge and time when we reply to your order.</details>
+</section>
+<section id="contact">
+<h2>Send us a message</h2>
+<form id="contactForm"><input name="name" placeholder="Your name" required aria-label="Your name"><textarea name="msg" placeholder="Your question" required aria-label="Your question"></textarea><button class="primary">Send on WhatsApp</button></form>
+<p id="contactNote" role="status"></p>
+</section>
+</main>
+<footer><div class="wrap">Podokkhep Shoes<br>Address: add your address here<br>Hours: add your opening hours here</div></footer>
+<dialog id="cart" aria-label="Your cart">
+<div class="item"><span><h2>Your cart</h2></span><button id="close">Close</button></div>
+<div id="items"></div>
+<h3 id="total"></h3>
+<form id="checkout"><input name="name" placeholder="Name" required aria-label="Name"><input name="phone" type="tel" placeholder="Phone" required aria-label="Phone"><textarea name="address" placeholder="Delivery address" required aria-label="Delivery address"></textarea><button class="primary">Order on WhatsApp</button></form>
+<p id="orderNote" role="status"></p>
+</dialog>
+<script>
+// ---- EDIT YOUR SHOP DETAILS HERE ----
+const PHONE = ""; // WhatsApp number with country code, digits only: 8801XXXXXXXXX
+const PRODUCTS = [ // name, category, price in taka, sizes
+["Classic Office Shoe","Men",2450,[39,40,41,42,43]],
+["Everyday Sneaker","Men",1850,[39,40,41,42,43]],
+["Soft Flat Sandal","Women",950,[36,37,38,39,40]],
+["Festive Heel","Women",1650,[36,37,38,39]],
+["School Shoe","Kids",850,[28,30,32,34]],
+["Play Trainer","Kids",750,[26,28,30,32]]];
+
+const $ = id => document.getElementById(id);
+const money = n => "৳" + n.toLocaleString("en-IN");
+let category = "All", cart = [];
+try { cart = JSON.parse(localStorage.getItem("cart")) || []; } catch (e) {}
+
+function showProducts() {
+  const q = $("search").value.trim().toLowerCase();
+  const list = PRODUCTS.filter(p => (category === "All" || p[1] === category) && p[0].toLowerCase().includes(q));
+  $("grid").innerHTML = list.length ? "" : "<p>No shoes found. Try another word.</p>";
+  list.forEach(([name, cat, price, sizes]) => {
+    const card = document.createElement("article");
+    card.innerHTML = `<div class="label"><h3>${name}</h3>${cat}<br><b>${money(price)}</b></div>
+    <div class="row"><select aria-label="Size">${sizes.map(s => `<option value="${s}">Size ${s}</option>`).join("")}</select><button class="primary">Add to cart</button></div>`;
+    const btn = card.querySelector("button");
+    btn.onclick = () => {
+      const size = card.querySelector("select").value;
+      const found = cart.find(i => i.name === name && i.size === size);
+      found ? found.qty++ : cart.push({name, size, price, qty: 1});
+      saveCart();
+      btn.textContent = "Added ✓";
+      setTimeout(() => btn.textContent = "Add to cart", 1000);
+    };
+    $("grid").append(card);
+  });
+}
+
+const total = () => cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+function saveCart() {
+  try { localStorage.setItem("cart", JSON.stringify(cart)); } catch (e) {}
+  $("count").textContent = cart.reduce((n, i) => n + i.qty, 0);
+  $("total").textContent = cart.length ? "Total: " + money(total()) : "Your cart is empty.";
+  $("items").innerHTML = "";
+  cart.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "item";
+    row.innerHTML = `<span></span><button aria-label="Remove one">−</button><b>${item.qty}</b><button aria-label="Add one">+</button>`;
+    row.firstChild.textContent = `${item.name}, size ${item.size}`;
+    const [minus, plus] = row.querySelectorAll("button");
+    minus.onclick = () => { if (--item.qty < 1) cart.splice(index, 1); saveCart(); };
+    plus.onclick = () => { item.qty++; saveCart(); };
+    $("items").append(row);
+  });
+}
+
+function sendWhatsApp(text, note) {
+  if (!PHONE) { note.textContent = "Ordering isn’t switched on yet. The shop needs to add its WhatsApp number."; return; }
+  const link = document.createElement("a");
+  link.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+  link.target = "_blank"; link.rel = "noopener";
+  document.body.append(link); link.click(); link.remove();
+  note.textContent = "Press send in WhatsApp to finish.";
+}
+
+["All","Men","Women","Kids"].forEach(c => {
+  const b = document.createElement("button");
+  b.textContent = c;
+  b.setAttribute("aria-pressed", c === category);
+  b.onclick = () => {
+    category = c;
+    [...$("cats").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    showProducts();
+  };
+  $("cats").append(b, " ");
+});
+$("search").oninput = showProducts;
+$("menu").onclick = () => $("menu").setAttribute("aria-expanded", $("nav").classList.toggle("open"));
+$("nav").onclick = () => $("nav").classList.remove("open");
+$("cartBtn").onclick = () => $("cart").showModal();
+$("close").onclick = () => $("cart").close();
+$("checkout").onsubmit = e => {
+  e.preventDefault();
+  if (!cart.length) { $("orderNote").textContent = "Add a pair to your cart first."; return; }
+  const f = new FormData(e.target);
+  const lines = cart.map(i => `${i.qty} × ${i.name}, size ${i.size}`).join("\n");
+  sendWhatsApp(`New order\n${lines}\nTotal: ${money(total())}\nName: ${f.get("name")}\nPhone: ${f.get("phone")}\nAddress: ${f.get("address")}`, $("orderNote"));
+};
+$("contactForm").onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  sendWhatsApp(`${f.get("name")}: ${f.get("msg")}`, $("contactNote"));
+};
+showProducts();
+saveCart();
+</script>
+</body>
+</html>
